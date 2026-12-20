@@ -137,3 +137,12 @@ footer p { max-width: 50rem; }
 .brand img { display: block; height: 40px; width: 40px; }
 .hero-logo { display: block; width: 100%; max-width: 520px; height: auto; justify-self: center; }
 @media (max-width: 760px) { .hero-logo { max-width: 360px; justify-self: start; } }
+
+.page-hero .wrap.has-logo { display: grid; grid-template-columns: 1fr minmax(180px, 280px); gap: 2rem; align-items: center; }
+.team-logo { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.people-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem 1.5rem; max-width: 46rem; }
+.person { display: flex; gap: 1rem; align-items: center; }
+.person img { flex: none; width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 3px solid var(--c); background: var(--line); }
+.person strong { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
+.person span { display: block; font-size: .92rem; color: var(--ink-soft); line-height: 1.4; }
+@media (max-width: 760px) { .page-hero .wrap.has-logo { grid-template-columns: 1fr; } .team-logo { max-width: 220px; } }

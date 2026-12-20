@@ -8,158 +8,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #1c2540;
-    --ink-soft: #4a5370;
-    --paper: #f7f8fb;
-    --white: #ffffff;
-    --line: #d9dde8;
-    --hub: #0e6f73;
-    --umich: #c8841a;
-    --pitt: #2b5fa8;
-    --usc: #a8372f;
-    --ucla: #5b7a2f;
-    --serif: "Newsreader", Georgia, "Times New Roman", serif;
-    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6;
-  }
-  a { color: var(--hub); }
-  a:focus-visible, button:focus-visible, summary:focus-visible {
-    outline: 3px solid var(--hub); outline-offset: 3px;
-  }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
-
-  /* Header */
-  header.site {
-    background: var(--white); border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; z-index: 10;
-  }
-  header.site .wrap {
-    display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: .5rem 1.5rem; padding-top: .75rem; padding-bottom: .75rem;
-  }
-  .brand { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
-  nav a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; font-weight: 500; }
-  nav a:hover { color: var(--hub); text-decoration: underline; }
-
-  /* Hero */
-  .hero { padding: 4rem 0 3rem; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; }
-  h1 {
-    font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.4rem);
-    line-height: 1.1; margin: 0 0 1.25rem; letter-spacing: -0.01em;
-  }
-  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34rem; margin: 0 0 1.5rem; }
-  .btn {
-    display: inline-block; background: var(--hub); color: var(--white); padding: .7rem 1.25rem;
-    border-radius: 4px; text-decoration: none; font-weight: 600;
-  }
-  .btn:hover { background: #0a5a5d; }
-  .btn.ghost { background: transparent; color: var(--hub); border: 1.5px solid var(--hub); margin-left: .5rem; }
-  .btn.ghost:hover { background: rgba(14,111,115,.08); }
-  .hero svg { width: 100%; height: auto; }
-
-  /* Sections */
-  section { padding: 3.5rem 0; }
-  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  h2 { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
-  h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; margin: 0 0 .5rem; }
-  p { margin: 0 0 1rem; max-width: 42rem; }
-  .intro { color: var(--ink-soft); max-width: 42rem; }
-
-  /* Programs */
-  .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
-  .program { background: var(--white); border: 1px solid var(--line); border-top: 6px solid var(--c); padding: 1.25rem; }
-  .program .inst { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .75rem; }
-  .program p { font-size: .98rem; }
-  .program.umich { --c: var(--umich); }
-  .program.pitt { --c: var(--pitt); }
-  .program.usc { --c: var(--usc); }
-  .program.ucla { --c: var(--ucla); }
-  .tag { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
-
-  /* Resources (expandable) */
-  details { background: var(--white); border: 1px solid var(--line); margin-bottom: .75rem; }
-  details[open] { border-color: var(--hub); }
-  summary {
-    cursor: pointer; padding: 1rem 1.25rem; font-family: var(--serif);
-    font-weight: 600; font-size: 1.2rem; list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "+"; display: inline-block; width: 1.5rem; color: var(--hub); font-family: var(--sans); }
-  details[open] summary::before { content: "\2212"; }
-  details .body { padding: 0 1.25rem 1.25rem 2.75rem; }
-  .placeholder {
-    background: #eef3f4; border-left: 4px solid var(--hub); padding: .75rem 1rem;
-    font-size: .95rem; color: var(--ink-soft); max-width: 42rem;
-  }
-  table { border-collapse: collapse; width: 100%; max-width: 42rem; font-size: .95rem; }
-  th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); }
-  th { color: var(--ink-soft); font-weight: 600; }
-
-  /* Two-column audiences */
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-
-  footer { background: var(--ink); color: #dfe3ee; padding: 2.5rem 0; font-size: .95rem; }
-  footer a { color: #b7e3e5; }
-  footer p { max-width: 50rem; }
-
-  @media (max-width: 760px) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    .hero { padding-top: 2.5rem; }
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">TMD IMPACT</a>
+    <a class="brand" href="index.html">TMD IMPACT</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#programs">Programs</a></li>
-        <li><a href="#resources">Resources</a></li>
-        <li><a href="#facebase">FACEBase</a></li>
-        <li><a href="#audiences">For patients and clinicians</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#programs">Teams</a></li>
+        <li><a href="index.html#resources">Resources</a></li>
+        <li><a href="index.html#facebase">FACEBase</a></li>
+        <li><a href="index.html#audiences">For patients and clinicians</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
-
 <main id="top">
 
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1>Four research programs, one shared effort to understand and treat TMD</h1>
+      <h1>Five teams, one shared effort to understand and treat TMD</h1>
       <p class="lede">The TMD IMPACT Collaborative brings together NIH-funded teams working to advance temporomandibular disorder research, train the next generation of investigators, and turn discoveries into better care.</p>
-      <a class="btn" href="#programs">Meet the programs</a>
+      <a class="btn" href="#programs">Meet the teams</a>
       <a class="btn ghost" href="#resources">Find resources</a>
     </div>
-    <!-- Simple diagram: four programs feeding one shared effort -->
-    <svg viewBox="0 0 400 340" role="img" aria-label="Four programs, 360 Chat-TMD, CREATE, BETTER TMD, and a UCLA HEAL project, connected to the shared TMD IMPACT Collaborative">
+    <svg viewBox="0 0 400 360" role="img" aria-label="Five teams, 360 Chat-TMD, CREATE, BETTER TMD, the UCLA HEAL project, and The TMJ Association, connected to the shared TMD IMPACT Collaborative">
       <g stroke="#9aa3bb" stroke-width="2" fill="none">
-        <path d="M95 70 L200 170"/><path d="M305 70 L200 170"/>
-        <path d="M95 270 L200 170"/><path d="M305 270 L200 170"/>
+        <path d="M95 55 L200 150"/><path d="M305 55 L200 150"/>
+        <path d="M95 245 L200 150"/><path d="M305 245 L200 150"/>
+        <path d="M200 295 L200 208" stroke-dasharray="6 5"/>
       </g>
-      <circle cx="200" cy="170" r="58" fill="#0e6f73"/>
-      <text x="200" y="165" text-anchor="middle" fill="#fff" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="600">IMPACT</text>
-      <text x="200" y="187" text-anchor="middle" fill="#fff" font-family="Public Sans, sans-serif" font-size="12">Collaborative</text>
+      <circle cx="200" cy="150" r="58" fill="#0e6f73"/>
+      <text x="200" y="145" text-anchor="middle" fill="#fff" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="600">IMPACT</text>
+      <text x="200" y="167" text-anchor="middle" fill="#fff" font-family="Public Sans, sans-serif" font-size="12">Collaborative</text>
       <g font-family="Public Sans, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">
-        <rect x="30" y="40" width="130" height="50" rx="4" fill="#c8841a"/><text x="95" y="70">360° Chat-TMD</text>
-        <rect x="240" y="40" width="130" height="50" rx="4" fill="#2b5fa8"/><text x="305" y="70">CREATE</text>
-        <rect x="30" y="250" width="130" height="50" rx="4" fill="#a8372f"/><text x="95" y="280">BETTER TMD</text>
-        <rect x="240" y="250" width="130" height="50" rx="4" fill="#5b7a2f"/><text x="305" y="280">UCLA (HEAL)</text>
+        <rect x="30" y="30" width="130" height="50" rx="4" fill="#a96a0c"/><text x="95" y="60">360° Chat-TMD</text>
+        <rect x="240" y="30" width="130" height="50" rx="4" fill="#2b5fa8"/><text x="305" y="60">CREATE</text>
+        <rect x="30" y="220" width="130" height="50" rx="4" fill="#a8372f"/><text x="95" y="250">BETTER TMD</text>
+        <rect x="240" y="220" width="130" height="50" rx="4" fill="#4f6d28"/><text x="305" y="250">UCLA (HEAL)</text>
+        <rect x="120" y="295" width="160" height="45" rx="4" fill="#6a4c93"/><text x="200" y="323">The TMJ Association</text>
       </g>
     </svg>
   </div>
@@ -170,38 +61,50 @@
     <h2>About the Collaborative</h2>
     <p>The National Institute of Dental and Craniofacial Research (NIDCR) developed the TMD IMPACT Initiative in partnership with multiple NIH institutes, centers, and offices, as well as the FDA.</p>
     <p>Its goals are to advance basic and clinical TMD research, support research training, and translate findings into evidence-based treatments and improved clinical care.</p>
-    <p>The Collaborative now includes four funded projects. Each brings a distinct focus, described below, and each shares data, methods, and lessons with the others.</p>
+    <p>The Collaborative now includes four funded projects: the University of Michigan's 360° Chat-TMD, the University of Pittsburgh's CREATE, the University of Southern California's BETTER TMD, and a UCLA project funded through NIH HEAL. The TMJ Association is the fifth team, bringing the patient advocacy perspective.</p>
+    <p>The initiative began with nine planning grants in 2023. Awards to establish the Collaborative followed in September 2025, and the UCLA project was added in September 2026.</p>
   </div>
 </section>
 
 <section id="programs">
   <div class="wrap">
-    <h2>The four programs</h2>
-    <p class="intro">Each team contributes something different. Short descriptions are below, and full program pages will follow.</p>
+    <h2>The five teams</h2>
+    <p class="intro">Each team contributes something different. Select a team to read more about its aims, people, and resources.</p>
     <div class="programs">
-      <article class="program umich">
+      <article class="program chat">
+        <span class="badge">Center award</span>
         <h3>360° Chat-TMD</h3>
-        <p class="inst">University of Michigan</p>
-        <p>Program summary to be added: aims, study design, and what this team contributes to the Collaborative.</p>
-        <span class="tag">Details coming soon</span>
+        <p class="inst">University of Michigan, with Mass General Brigham and the Harvard School of Dental Medicine</p>
+        <p>Applies AI to clinical, imaging, and patient-reported data to support more personalized, consistent TMD care.</p>
+        <a class="more" href="chat-tmd.html">View team page</a>
       </article>
-      <article class="program pitt">
+      <article class="program create">
+        <span class="badge">Center award</span>
         <h3>CREATE</h3>
-        <p class="inst">University of Pittsburgh</p>
-        <p>Program summary to be added: aims, study design, and what this team contributes to the Collaborative.</p>
-        <span class="tag">Details coming soon</span>
+        <p class="inst">University of Pittsburgh, with sites at Florida, Buffalo, Texas A&amp;M, and UTHealth Houston</p>
+        <p>Follows 1,000 people with TMD and 300 pain-free controls across five sites to define TMD subtypes.</p>
+        <a class="more" href="create.html">View team page</a>
       </article>
-      <article class="program usc">
+      <article class="program better">
+        <span class="badge">Project award</span>
         <h3>BETTER TMD</h3>
-        <p class="inst">University of Southern California</p>
-        <p>Program summary to be added: aims, study design, and what this team contributes to the Collaborative.</p>
-        <span class="tag">Details coming soon</span>
+        <p class="inst">University of Southern California, Herman Ostrow School of Dentistry</p>
+        <p>Follows up to 5,000 patients in real-world care to learn which treatments work for whom.</p>
+        <a class="more" href="better-tmd.html">View team page</a>
       </article>
       <article class="program ucla">
-        <h3>UCLA project</h3>
-        <p class="inst">Funded through NIH HEAL</p>
-        <p>Program summary to be added: aims, study design, and what this team contributes to the Collaborative.</p>
-        <span class="tag">Details coming soon</span>
+        <span class="badge">Project award, NIH HEAL</span>
+        <h3>UCLA HEAL project</h3>
+        <p class="inst">University of California, Los Angeles</p>
+        <p>Studies how stress and the sympathetic nervous system shape TMD pain, including why women are more affected.</p>
+        <a class="more" href="ucla.html">View team page</a>
+      </article>
+      <article class="program tmja">
+        <span class="badge">Patient advocacy team</span>
+        <h3>The TMJ Association</h3>
+        <p class="inst">Nonprofit patient advocacy organization, Milwaukee, Wisconsin</p>
+        <p>A patient-founded nonprofit that brings the patient perspective into TMD research and education.</p>
+        <a class="more" href="tmj-association.html">View team page</a>
       </article>
     </div>
   </div>
@@ -235,14 +138,16 @@
       <summary>Key personnel and contacts</summary>
       <div class="body">
         <table>
-          <thead><tr><th>Program</th><th>Contact</th></tr></thead>
+          <thead><tr><th>Program</th><th>Principal investigators and leadership</th></tr></thead>
           <tbody>
-            <tr><td>360° Chat-TMD</td><td>To be added</td></tr>
-            <tr><td>CREATE</td><td>To be added</td></tr>
-            <tr><td>BETTER TMD</td><td>To be added</td></tr>
-            <tr><td>UCLA (HEAL)</td><td>To be added</td></tr>
+            <tr><td><a href="chat-tmd.html">360° Chat-TMD</a></td><td>Alexandre DaSilva; Fernando Guastaldi; Shruti Handa; David H. Kohn; Yuji Mishina</td></tr>
+            <tr><td><a href="create.html">CREATE</a></td><td>Alejandro Jose Almarza; Michael S. Gold; Yenisel Cruz-Almeida; Richard Ohrbach; Sonia Sharma; John K. Neubert</td></tr>
+            <tr><td><a href="better-tmd.html">BETTER TMD</a></td><td>Jianfu Chen; Glenn Thomas Clark</td></tr>
+            <tr><td><a href="ucla.html">UCLA HEAL project</a></td><td>Sunil Kapila</td></tr>
+            <tr><td><a href="tmj-association.html">The TMJ Association</a></td><td>Allen W. Cowley, Jr., PhD</td></tr>
           </tbody>
         </table>
+        <p class="placeholder" style="margin-top:1rem">Contact emails to be added. Full personnel lists are on each team page.</p>
       </div>
     </details>
 
@@ -278,8 +183,8 @@
     <div class="two">
       <div>
         <h3>For patients</h3>
-        <p>Plain-language information about TMD and about taking part in research.</p>
-        <p class="placeholder">Content to be added.</p>
+        <p>Plain-language information about TMD and about taking part in research. <a href="https://tmj.org">The TMJ Association</a>, our patient partner, offers patient education at tmj.org.</p>
+        <p class="placeholder">More content to be added.</p>
       </div>
       <div>
         <h3>For clinicians</h3>
@@ -299,13 +204,11 @@
 </section>
 
 </main>
-
 <footer>
   <div class="wrap">
     <p>The TMD IMPACT Collaborative is supported by the National Institute of Dental and Craniofacial Research (NIDCR), part of the National Institutes of Health. Funding acknowledgment text and grant numbers to be added.</p>
     <p>&copy; 2026 TMD IMPACT Collaborative</p>
   </div>
 </footer>
-
 </body>
 </html>

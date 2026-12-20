@@ -154,3 +154,9 @@ footer p { max-width: 50rem; }
 }
 .table-wrap { overflow-x: auto; }
 table.wide { max-width: 100%; min-width: 36rem; }
+
+.card-logo { height: 110px; display: flex; align-items: center; margin: 0 0 .9rem; }
+.card-logo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; mix-blend-mode: multiply; }
+.card-logo.on-color { background: var(--c); justify-content: center; padding: .75rem; border-radius: 3px; }
+.card-logo.on-color img { mix-blend-mode: normal; max-height: 75px; }
+.team-logo.on-color { background: var(--c); padding: 1.25rem; border-radius: 4px; mix-blend-mode: normal; }
